@@ -1,0 +1,48 @@
+max_iter: 30000
+lr: 3.0e-4
+weight_decay: 1.0e-4
+warmup: 500
+restart_period: 2500
+ema: 0.99
+lam_dice: 1.0
+sharpen_T: 0.5
+entropy_thresh: [0.10, 0.70]
+con_weight: [0.02, 0.12]
+con_rampup: 15000
+val_every: 500
+workers: 4
+model: {base: 16, aux_drop: 0.5}
+maco:
+  gpm: true
+  apl: true
+  prior_variant: anatomical
+  lam_path: 0.2
+  lam_proto: 0.2
+  gat_heads: 4
+  gat_hidden: 64
+  gat_slope: 0.2
+  margin: 0.3
+  proj_dim: 64
+  m: 0.99
+  beta: 5.0
+  tau_c: 0.1
+  adaptive_update: true
+  adaptive_weight: true
+  pixels_per_class: 4096
+  trigger: dynamic
+  trigger_thresh: 0.6
+  trigger_ramp: 5000
+  pair_weight: full
+  conf_window: 100
+dataset: brats19
+dims: 3
+n_cls: 2
+classes: [BG, WT]
+split_dir: splits/brats19
+prior: priors/brats19.json
+data: {root: data/BraTS2019, path_fmt: '{root}/data/{id}.h5'}
+spacing: [1.0, 1.0, 1.0]
+patch: [112, 112, 112]
+infer_stride: [64, 64, 64]
+batch_l: 2
+batch_u: 2
